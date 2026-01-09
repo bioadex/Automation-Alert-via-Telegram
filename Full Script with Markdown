@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# Telegram Config
+BOT_TOKEN="your_bot_token_here"
+CHAT_ID="your_chat_id_here"
+
+# System Info
+HOSTNAME=$(hostname)
+UPTIME=$(uptime -p)
+LOCAL_IP=$(hostname -I | awk '{print $1}')
+PUBLIC_IP=$(curl -s https://api.ipify.org)
+
+# Message
+MESSAGE="🖥️ *Home Server Rebooted*\n\n\
+*Hostname:* \`$HOSTNAME\`\n\
+*Uptime:* \`$UPTIME\`\n\
+*Local IP:* \`$LOCAL_IP\`\n\
+*Public IP:* \`$PUBLIC_IP\`\n\
+*Time:* \`$(date)\`"
+
+# Send to Telegram
+curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+     -d chat_id="$CHAT_ID" \
+     -d text="$MESSAGE" \
+     -d parse_mode="Markdown"
