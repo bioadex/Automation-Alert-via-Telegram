@@ -79,5 +79,6 @@ sudo reboot
 You should get Notification on Telegram 
 
 # ScreenShoot 
-<img width="368" height="150" alt="image" src="https://github.com/user-attachments/assets/a816098e-9035-467f-9e8f-23a639d4d5fa" />
+<img width="485" height="149" alt="image" src="https://github.com/user-attachments/assets/1142523e-3c7d-4d59-8cac-773ae255cca6" />
+
 
