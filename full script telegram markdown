@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# Telegram Bot Settings
+BOT_TOKEN="8188078***:AAHAQMclJzVhwLfzQUy_tWGKT4dimWU****"
+CHAT_ID="910215***"
+LOGFILE="/var/log/update_and_upgrade.log"
+
+# Function to send Telegram messages
+send_message() {
+        MESSAGE=$1
+    curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+        -d chat_id="${CHAT_ID}" \
+        -d text="$MESSAGE" \
+        -d parse_mode="Markdown" > /dev/null
+}
+
+# Run update & upgrade
+{
+    echo "Starting update and upgrade at $(date)"
+    sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get autoremove -y && sudo apt-get autoclean -y
+    STATUS=$?
+    echo "Finished update and upgrade at $(date) with status $STATUS"
+} &> "$LOGFILE"
+
+# Check status and send notification
+if [ $STATUS -eq 0 ]; then
+    send_message "✅ *Raspberry_Pi Update_Upgrade Completed Successfully*
+🕒 $(date)
+📄 Log file: $LOGFILE"
+else
+    send_message "⚠️ *Raspberry_Pi Update_Upgrade Failed!*
+🕒 $(date)
+❌ Exit status: $STATUS
+📄 Check log: $LOGFILE"
+fi
